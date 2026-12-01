@@ -1,0 +1,33 @@
+<div class="page-navigation">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="pages/dashboard">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Blog</li>
+        </ol>
+      </nav>
+</div>
+
+<div class="page-content">
+    <div class="text-end pt-3">
+        <button type="button" class="btn btn-primary text-white" (click)="clickBlog()">Add New Blog</button>
+    </div>
+
+    <div class="custom-table">
+       <table width="100%">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Catrgoery</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr *ngFor="let item of blogDetails">
+                <td>{{item.blog_title}}</td>
+                <td>{{item.blog_cat}}</td>
+                <td innerHTML="ite.blog_content"></td>
+              </tr>
+          </tbody>
+       </table>
+    </div>
+</div>

@@ -1,0 +1,41 @@
+<div class="page-navigation">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="pages/blog">Blog</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Add New Blog</li>
+        </ol>
+      </nav>
+</div>
+<div class="page-content mt-3">
+       <form [formGroup]="addNewBlog" enctype="multipart/form-data">
+        <div class="form-floating mb-3">
+            <input type="text" class="form-control" formConrolName="blogtitle"  id="floatingInput" placeholder="Blog title name">
+            <label for="floatingInput">Blog Title</label>
+        </div>
+
+        <div class="form-floating mb-3">
+            <select class="form-select" id="floatingSelect" formControlName="cat" aria-label="Floating label select example">
+              <option selected>Select category </option>
+              <option value="Jobs">Jobs</option>
+              <option value="Resumes">Resumes</option>
+              <option value="Technologies">Technologies</option>
+            </select>
+            <label for="floatingSelect">Select category</label>
+        </div>
+
+        <div class="mb-3">
+            <label for="formFile"  class="form-label">Blog Cover</label>
+            <input class="form-control" formControlName="cover_blog" (change)="onFileSelected($event)" type="file" id="formFile">
+        </div>
+
+        <div class="mb-2">
+            <label for="formFile" class="form-label">Blog Content</label>
+            <div class="NgxEditor__Wrapper">
+                <ngx-editor-menu [editor]="editor" [toolbar]="toolbar"> </ngx-editor-menu>
+                <ngx-editor [editor]="editor" style="height:300px" formControlName="blog_content"  [disabled]="false" [placeholder]="'Type here...'"></ngx-editor>
+              </div>
+        </div>
+        <button type="submit" class="btn btn-primary text-white" (click)="submit()">Submit</button>
+
+       </form>
+</div>

@@ -1,0 +1,65 @@
+.user-profile img {
+    width: 40px;
+    border-radius: 50px;
+    display: inline-block;
+    height: 40px;
+}
+.no-padding{
+    padding:0 !important;
+}
+.no-bg{
+    background: transparent !important;
+}
+.no-border{
+    border:none !important
+}
+.main-header-left {
+    width: 30%;
+    float: left;
+}
+.main-header-right {
+    float: right;
+}
+.clearfix {
+    clear: both;
+}
+.main-header {
+    background: #49c9aa url(https://cdn.kekastatic.net/shared/assets/images/components/page-header/2.png) no-repeat;
+}
+.content-area-left {
+    width: 11.4%;
+    float: left;
+}
+.content-area-right {
+    width: 88%;
+    float: left;
+    background: #f3f4f7;
+    padding: 20px;
+    height: calc(100vh - 61px);
+}
+.main-header-left {
+    width: 153px;
+    float: left;
+    background: rgb(0 0 0 / 20%);
+    margin: 0 auto;
+    padding-top: 7px;
+    padding-bottom: 8px;
+}
+.menu-icon img {
+    margin: 0 auto;
+    display: block;
+}
+.user-profile {
+    position: relative;
+    top: 10px;
+    right: 14px;
+}
+.content-area-right {
+    width: 88%;
+    float: left;
+    background: #f3f4f7;
+    padding: 20px;
+    height: calc(100vh - 61px);
+    overflow: hidden;
+    overflow-y: auto;
+}

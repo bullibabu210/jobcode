@@ -1,0 +1,19 @@
+.sidebar-sec li a {
+    text-align: center;
+    display: block;
+    text-decoration: none;
+    padding: 15px 6px;
+    color: #ffffff;
+}
+.sidebar-sec ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.sidebar-sec li.active a {
+    background: #49C9A9;
+}
+.sidebar {
+    background: #262626;
+    height: calc(100vh - 50px);
+}

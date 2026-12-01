@@ -1,0 +1,56 @@
+-- MySQL dump 10.13  Distrib 8.0.44, for Win64 (x86_64)
+--
+-- Host: localhost    Database: job_portal
+-- ------------------------------------------------------
+-- Server version	8.0.44
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!50503 SET NAMES utf8 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+--
+-- Table structure for table `admin_refresh_tokens`
+--
+
+DROP TABLE IF EXISTS `admin_refresh_tokens`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `admin_refresh_tokens` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `superadmin_user_id` int NOT NULL,
+  `refresh_token_user` varchar(255) NOT NULL,
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `superadmin_user_id` (`superadmin_user_id`),
+  CONSTRAINT `admin_refresh_tokens_ibfk_1` FOREIGN KEY (`superadmin_user_id`) REFERENCES `admin_users` (`admin_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `admin_refresh_tokens`
+--
+
+LOCK TABLES `admin_refresh_tokens` WRITE;
+/*!40000 ALTER TABLE `admin_refresh_tokens` DISABLE KEYS */;
+INSERT INTO `admin_refresh_tokens` VALUES (1,1,'bd9723d9cdc917160b2c0f887223dec0','2025-12-31 01:14:28','2025-12-31 01:14:28'),(2,1,'61224779c198055a72be3b4617306560','2025-12-31 01:14:29','2025-12-31 01:14:29'),(3,1,'dc9c2e60deba9997f6afb3075d0d1daf','2025-12-31 01:16:14','2025-12-31 01:16:14'),(4,1,'ff1ce344aa9544fae3ac06072e325214','2025-12-31 01:16:21','2025-12-31 01:16:21'),(5,1,'3262bd4629e61e67df5c37f3dd7d4c81','2025-12-31 01:23:43','2025-12-31 01:23:43'),(6,1,'ab18d9cfa0534ee8dbdf02b29ea0a7e7','2025-12-31 01:28:15','2025-12-31 01:28:15'),(7,1,'98d3a23362615a27e20158c822a6999f','2025-12-31 03:46:21','2025-12-31 03:46:21'),(8,1,'b7e502119eaf6374e16cbb93b4a306cb','2025-12-31 03:52:18','2025-12-31 03:52:18'),(9,1,'277409e7b281384b742e8bf2f8e8a9fc','2025-12-31 03:58:36','2025-12-31 03:58:36'),(10,1,'fb70152ebb651c7bcaaa164b9372b574','2025-12-31 03:59:19','2025-12-31 03:59:19'),(11,1,'525f9bf21390f5112d3bd54d7d60f21d','2025-12-31 04:00:14','2025-12-31 04:00:14'),(12,1,'6535087ec58648ecada20df55e042436','2025-12-31 04:01:41','2025-12-31 04:01:41');
+/*!40000 ALTER TABLE `admin_refresh_tokens` ENABLE KEYS */;
+UNLOCK TABLES;
+/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
+
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+
+-- Dump completed on 2026-01-05 12:45:10

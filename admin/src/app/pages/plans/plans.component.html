@@ -1,0 +1,223 @@
+<div class="page-navigation">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="pages/dashboard">Home</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Plans</li>
+        </ol>
+      </nav>
+</div>
+
+<div class="page-content">
+    <div class="create-plane-btn text-end mt-2">
+        <div class="pricing_form">
+           <form [formGroup]="plansForm">
+  <div class="row">
+
+    <!-- Header -->
+    <div class="col-12">
+      <h4>Create New Plan</h4>
+    </div>
+
+    <!-- Plan Name -->
+    <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+      <mat-form-field class="w-100">
+        <mat-label>Plan Name</mat-label>
+        <input matInput placeholder="Ex. Launch Plan" formControlName="plan_name">
+      </mat-form-field>
+    </div>
+
+    <!-- Plan Type -->
+    <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+      <mat-form-field class="w-100">
+        <mat-label>Plan Type</mat-label>
+        <mat-select formControlName="plan_type">
+          <mat-option value="launch">Launch</mat-option>
+          <mat-option value="scale">Scale</mat-option>
+          <mat-option value="dominate">Dominate</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <!-- Price -->
+    <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+      <mat-form-field class="w-100">
+        <mat-label>Price</mat-label>
+        <input matInput type="number" placeholder="Ex. 999" formControlName="price">
+      </mat-form-field>
+    </div>
+
+    <!-- Duration -->
+    <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+      <mat-form-field class="w-100">
+        <mat-label>Duration (Days)</mat-label>
+        <input matInput type="number" placeholder="Ex. 30" formControlName="duration_days">
+      </mat-form-field>
+    </div>
+
+    <!-- Offer Price -->
+    <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+      <mat-form-field class="w-100">
+        <mat-label>Offer Price</mat-label>
+        <input matInput type="number" placeholder="Ex. 799" formControlName="offer_price">
+      </mat-form-field>
+    </div>
+
+    <!-- Offer Dates -->
+    <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+      <mat-form-field class="w-100">
+        <mat-label>Offer Start</mat-label>
+        <input matInput [matDatepicker]="startpicker" formControlName="offer_start">
+        <mat-datepicker-toggle matIconSuffix [for]="startpicker"></mat-datepicker-toggle>
+        <mat-datepicker #startpicker></mat-datepicker>
+      </mat-form-field>
+    </div>
+
+    <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+      <mat-form-field class="w-100">
+        <mat-label>Offer End</mat-label>
+        <input matInput [matDatepicker]="endpicker" formControlName="offer_end">
+        <mat-datepicker-toggle matIconSuffix [for]="endpicker"></mat-datepicker-toggle>
+        <mat-datepicker #endpicker></mat-datepicker>
+      </mat-form-field>
+    </div>
+
+    <!-- Resume Views -->
+    <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+      <mat-form-field class="w-100">
+        <mat-label>Resume Views (-1 = Unlimited)</mat-label>
+        <input matInput type="number" formControlName="resume_views">
+      </mat-form-field>
+    </div>
+
+    <!-- Resume Download -->
+    <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+      <mat-form-field class="w-100">
+        <mat-label>Resume Download Limit (-1 = Unlimited)</mat-label>
+        <input matInput type="number" formControlName="resume_download_limit">
+      </mat-form-field>
+    </div>
+
+    <!-- Shortlist -->
+    <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+      <mat-form-field class="w-100">
+        <mat-label>Shortlist Limit (-1 = Unlimited)</mat-label>
+        <input matInput type="number" formControlName="shortlist_limit">
+      </mat-form-field>
+    </div>
+
+    <!-- Job Posts -->
+    <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+      <mat-form-field class="w-100">
+        <mat-label>Job Post Limit (-1 = Unlimited)</mat-label>
+        <input matInput type="number" formControlName="job_post_limit">
+      </mat-form-field>
+    </div>
+
+    <!-- AI Match -->
+    <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+      <mat-form-field class="w-100">
+        <mat-label>AI Match Type</mat-label>
+        <mat-select formControlName="ai_match_type">
+          <mat-option value="basic">Basic</mat-option>
+          <mat-option value="regular">Regular</mat-option>
+          <mat-option value="advanced">Advanced</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+      <mat-form-field class="w-100">
+        <mat-label>AI Match Limit (-1 = Unlimited)</mat-label>
+        <input matInput type="number" formControlName="ai_match_limit">
+      </mat-form-field>
+    </div>
+
+    <!-- Reset Type -->
+    <div class="col-lg-3 col-md-4 col-sm-6 col-12">
+      <mat-form-field class="w-100">
+        <mat-label>Reset Type</mat-label>
+        <mat-select formControlName="reset_type">
+          <mat-option value="monthly">Monthly</mat-option>
+          <mat-option value="plan_duration">Plan Duration</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <!-- Popular -->
+    <div class="col-lg-3 col-md-4 col-sm-6 col-12 d-flex align-items-center">
+      <mat-checkbox formControlName="is_popular">
+        Mark as Most Popular
+      </mat-checkbox>
+    </div>
+
+    <!-- Submit -->
+    <div class="col-12">
+      <button class="btn btn-primary w-100" type="button" (click)="Submit()">
+        Save Plan
+      </button>
+    </div>
+
+  </div>
+</form>
+
+        </div>
+    </div>
+</div>
+
+<div class="table-custome mt-4">
+    <table class="table" width="100">
+        <thead>
+            <tr>
+                <th>Plan Name</th>
+                <th>Price</th>
+                <th>Valid</th>
+                <th>Offer Price</th>
+                <th>Offer Start Date</th>
+                <th>Offer End Date</th>
+                <th>Resume views</th>
+                <th>Shortlist Limit</th>
+                <th>Job Post Limit</th>
+                <th>AI match Limit</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let item of pricedetails">
+                <td>{{item.plan_name}}</td>
+                <td>{{item.price}}</td>
+                <td>{{item.duration_days}}</td>
+                <td>{{item.offer_price}}</td>
+                <td>{{item.offer_start | date}}</td>
+                <td>{{item.offer_end | date}}</td>
+                <td>{{item.resume_views}}</td>
+                <td>{{item.shortlist_limit}}</td>
+                <td>{{item.job_post_limit}}</td>
+                <td>{{item.ai_match_limit}}</td>
+                <td></td>
+
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

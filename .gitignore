@@ -1,0 +1,50 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build files
+dist/
+build/
+out-tsc/
+.angular/
+
+# Environment files
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+
+# Logs
+*.log
+logs/
+
+# Uploads
+uploads/
+public/uploads/
+storage/
+
+# Temporary files
+tmp/
+temp/
+
+# Coverage
+coverage/
+
+# IDE
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Database backups
+*.sql
+*.sql.gz
+*.dump
+
+# Certificates
+*.pem
+*.key
+*.crt
